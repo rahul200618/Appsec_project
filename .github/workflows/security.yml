@@ -1,0 +1,171 @@
+
+name: MERN DevSecOps Security Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # JOB 1 - STATIC APPLICATION SECURITY TESTING
+  sast:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: Create report directory
+        run: mkdir -p reports
+
+      - name: Execute Semgrep
+        run: |
+          semgrep scan \
+            --config auto \
+            --config semgrep-rules/ \
+            --exclude node_modules \
+            --exclude dist \
+            --exclude build \
+            --error \
+            --json \
+            --output reports/semgrep.json \
+            .
+
+      - name: Upload Semgrep report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-report
+          path: reports/semgrep.json
+          if-no-files-found: warn
+
+  # JOB 2 - SECRET DETECTION
+  secrets:
+    name: TruffleHog Secret Detection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Execute TruffleHog
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/repo:ro" \
+            trufflesecurity/trufflehog:latest \
+            git file:///repo \
+            --no-verification \
+            --no-update \
+            --results=unverified \
+            --fail
+
+  # JOB 3 - DYNAMIC APPLICATION SECURITY TESTING
+  dast:
+    name: OWASP ZAP DAST
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies
+        working-directory: version2/backend
+        run: npm ci
+
+      - name: Start MERN backend
+        working-directory: version2/backend
+        env:
+          PORT: "5000"
+          MONGO_URI: mongodb://127.0.0.1:27017/ems_ci
+          FRONTEND_ORIGIN: http://localhost:5173
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          npm start > /tmp/backend.log 2>&1 &
+
+      - name: Verify backend availability
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/backend.log
+          exit 1
+
+      - name: Prepare ZAP report directory
+        run: |
+          mkdir -p zap-reports
+          chmod 777 zap-reports
+          cp zap-rules/baseline.conf zap-reports/
+
+      - name: Execute OWASP ZAP
+        run: |
+          docker run --rm \
+            --network host \
+            -v "$GITHUB_WORKSPACE/zap-reports:/zap/wrk/:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://127.0.0.1:5000/api/health \
+            -c baseline.conf \
+            -r zap-report.html \
+            -J zap-report.json \
+            -I
+
+      - name: Upload ZAP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-reports
+          path: zap-reports/
+          if-no-files-found: warn
+
+  # JOB 4 - FINAL SECURITY GATE
+  final-verification:
+    name: Final Security Gate
+    needs:
+      - sast
+      - secrets
+      - dast
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify security pipeline
+        run: |
+          echo "Semgrep security gate passed"
+          echo "TruffleHog security gate passed"
+          echo "OWASP ZAP security gate passed"
+          echo "All configured security checks passed"

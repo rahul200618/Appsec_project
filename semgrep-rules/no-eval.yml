@@ -1,0 +1,7 @@
+rules:
+  - id: unsafe-eval
+    languages:
+      - javascript
+    severity: ERROR
+    message: "Avoid using eval()."
+    pattern: eval(...)
