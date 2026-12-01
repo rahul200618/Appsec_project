@@ -1,0 +1,87 @@
+
+name: Example 17 - MERN DAST
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dast:
+    name: OWASP ZAP DAST
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies
+        working-directory: version2/backend
+        run: npm ci
+
+      - name: Start MERN backend
+        working-directory: version2/backend
+        env:
+          PORT: "5000"
+          MONGO_URI: mongodb://127.0.0.1:27017/ems_ci
+          FRONTEND_ORIGIN: http://localhost:5173
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          npm start > /tmp/backend.log 2>&1 &
+
+      - name: Verify backend availability
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/backend.log
+          exit 1
+
+      - name: Prepare ZAP report directory
+        run: |
+          mkdir -p zap-reports
+          chmod 777 zap-reports
+          cp zap-rules/baseline.conf zap-reports/
+
+      - name: Execute OWASP ZAP
+        run: |
+          docker run --rm \
+            --network host \
+            -v "$GITHUB_WORKSPACE/zap-reports:/zap/wrk/:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://127.0.0.1:5000/api/health \
+            -c baseline.conf \
+            -r zap-report.html \
+            -J zap-report.json \
+            -I
+
+      - name: Upload ZAP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-reports
+          path: zap-reports/
+          if-no-files-found: warn
