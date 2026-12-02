@@ -82,17 +82,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    services:
-      mongodb:
-        image: mongo:7
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -110,10 +99,17 @@ jobs:
         working-directory: version2/backend
         env:
           PORT: "5000"
-          MONGO_URI: mongodb://127.0.0.1:27017/ems_ci
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
           FRONTEND_ORIGIN: http://localhost:5173
         run: |
-          export JWT_SECRET=$(openssl rand -hex 32)
+          if [ -z "${MONGO_URI}" ]; then
+            echo "ERROR: MONGO_URI GitHub Actions secret is not configured." >&2
+            exit 1
+          fi
+          if [ -z "${JWT_SECRET}" ]; then
+            export JWT_SECRET=$(openssl rand -hex 32)
+          fi
           npm start > /tmp/backend.log 2>&1 &
 
       - name: Verify backend availability
