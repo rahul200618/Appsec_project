@@ -4,7 +4,7 @@ import axios from "axios";
 // (Issued tokens still expire after 1 hour; they are not revoked server-side.)
 let session = { token: null, user: null };
 
-const api = axios.create({ baseURL: "http://localhost:5000/api" });
+const api = axios.create({ baseURL: "/api" });
 
 api.interceptors.request.use((config) => {
   if (session.token) config.headers.Authorization = `Bearer ${session.token}`;

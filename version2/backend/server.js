@@ -3,6 +3,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import mongoose from "mongoose";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import expenseRoutes from "./routes/expenses.js";
@@ -52,6 +53,7 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
     service: "mern-ems",
+    database: mongoose.connection.readyState === 1 ? "Connected" : "Disconnected",
   });
 });
 
@@ -64,12 +66,13 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || "127.0.0.1";
 
 // Connect database and start server
 connectDB()
   .then(() =>
-    app.listen(PORT, "127.0.0.1", () =>
-      console.log(`Server running on port ${PORT}`)
+    app.listen(PORT, HOST, () =>
+      console.log(`Server running on http://${HOST}:${PORT}`)
     )
   )
   .catch((err) => {

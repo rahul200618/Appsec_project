@@ -50,6 +50,18 @@ const devHeaders = {
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: { sourcemap: false },
-  server: { host: "localhost", port: 5173, cors: false, headers: devHeaders },
-  preview: { host: "localhost", port: 5173, cors: false, headers: previewHeaders },
+  server: {
+    host: "localhost",
+    port: 5173,
+    cors: false,
+    headers: devHeaders,
+    proxy: { "/api": "http://localhost:5000" },
+  },
+  preview: {
+    host: "localhost",
+    port: 5173,
+    cors: false,
+    headers: previewHeaders,
+    proxy: { "/api": "http://localhost:5000" },
+  },
 });
