@@ -31,3 +31,4 @@ docker compose down
 - **Sprint 1 (SAST, Secret Detection, DAST)**: `.github/workflows/security.yml`, `semgrep-rules/`, `trufflehog-rules/`, `zap-rules/`, `reports/`
 - **Sprint 2 — A1 (MERN Dockerization)**: `docker-compose.yml`, `version2/backend/Dockerfile`, `version2/frontend/Dockerfile`, `version2/frontend/nginx.conf`
 - **Sprint 2 — A2 (Trivy Vulnerability Assessment)**: `security-reports/trivy/` and `security-reports/trivy/vulnerability-assessment.md`
+- **Sprint 2 — A3 (Terraform IaC Baseline)**: `infrastructure/terraform/` and `security-reports/terraform/iac-report.md`

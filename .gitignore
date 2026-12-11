@@ -8,3 +8,11 @@ reports/
 zap-reports/
 *.log
 *.tar
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+crash.log
