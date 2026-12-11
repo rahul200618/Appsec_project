@@ -16,7 +16,7 @@ resource "aws_instance" "ems" {
 
   metadata_options {
     http_endpoint = "enabled"
-    http_tokens   = "optional"
+    http_tokens   = "required"
   }
 
   tags = { Name = "ems-server" }

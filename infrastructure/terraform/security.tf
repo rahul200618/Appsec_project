@@ -11,14 +11,6 @@ resource "aws_security_group" "ems_web" {
     cidr_blocks = [aws_vpc.ems.cidr_block]
   }
 
-  ingress {
-    description = "SSH access (restrict or remove public access)"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   egress {
     description = "Outbound HTTPS access for MongoDB Atlas and package updates"
     from_port   = 443
