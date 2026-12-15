@@ -15,4 +15,30 @@ zap-reports/
 tfplan
 *.tfvars
 *.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 crash.log
+
+# Prowler raw scan outputs (contain AWS account IDs, ARNs, and resource details)
+prowler-output-*
+*.ocsf.json
+security-reports/prowler/**/*.csv
+security-reports/prowler/**/*.html
+
+# AWS credentials, keys, certificates, and sensitive local files
+.aws/
+*credentials*.json
+*credentials*.csv
+accessKeys.csv
+rootkey.csv
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa*
+id_ed25519*
