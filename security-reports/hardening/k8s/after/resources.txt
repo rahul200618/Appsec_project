@@ -1,0 +1,24 @@
+﻿NAME                           READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                  SELECTOR
+deployment.apps/ems-backend    1/1     1            1           3m27s   backend      ems-backend:hardened    app=ems-backend
+deployment.apps/ems-frontend   1/1     1            1           3m27s   frontend     ems-frontend:hardened   app=ems-frontend
+
+NAME                                READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+pod/ems-backend-67dcb774d9-hw8hz    1/1     Running   0          56s   10.1.0.14   docker-desktop   <none>           <none>
+pod/ems-frontend-868d4cf5cd-ldqfp   1/1     Running   0          55s   10.1.0.15   docker-desktop   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/backend    ClusterIP   10.105.137.230   <none>        5000/TCP   3m27s   app=ems-backend
+service/frontend   ClusterIP   10.109.136.96    <none>        8080/TCP   3m27s   app=ems-frontend
+
+NAME                                        CREATED AT
+role.rbac.authorization.k8s.io/pod-reader   2026-12-17T09:52:17Z
+
+NAME                                                           ROLE              AGE   USERS   GROUPS   SERVICEACCOUNTS
+rolebinding.rbac.authorization.k8s.io/student-viewer-binding   Role/pod-reader   22s                    ems-lab/student-viewer
+
+NAME                                               POD-SELECTOR      AGE
+networkpolicy.networking.k8s.io/restrict-backend   app=ems-backend   22s
+
+NAME                            AGE
+serviceaccount/default          48m
+serviceaccount/student-viewer   22s

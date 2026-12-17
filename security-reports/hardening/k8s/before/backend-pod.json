@@ -1,0 +1,254 @@
+﻿{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-17T09:49:12Z",
+                "generateName": "ems-backend-6bd9fb8449-",
+                "generation": 1,
+                "labels": {
+                    "app": "ems-backend",
+                    "pod-template-hash": "6bd9fb8449"
+                },
+                "name": "ems-backend-6bd9fb8449-j9z7m",
+                "namespace": "ems-lab",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "ems-backend-6bd9fb8449",
+                        "uid": "2f3cb6e4-309c-46e6-a6d4-e20e8b3d9164"
+                    }
+                ],
+                "resourceVersion": "8390",
+                "uid": "abdf9739-6386-4bb1-bfef-48a09296815c"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "PORT",
+                                "value": "5000"
+                            },
+                            {
+                                "name": "HOST",
+                                "value": "0.0.0.0"
+                            },
+                            {
+                                "name": "FRONTEND_ORIGIN",
+                                "value": "http://localhost:8080"
+                            }
+                        ],
+                        "image": "ems-backend:hardened",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "backend",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/run/secrets",
+                                "name": "secrets",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-dtz7b",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "secrets",
+                        "secret": {
+                            "defaultMode": 420,
+                            "secretName": "ems-secrets"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-dtz7b",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-17T09:49:13Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-17T09:49:12Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-17T09:49:12Z",
+                        "message": "containers with unready status: [backend]",
+                        "observedGeneration": 1,
+                        "reason": "ContainersNotReady",
+                        "status": "False",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-17T09:49:12Z",
+                        "message": "containers with unready status: [backend]",
+                        "observedGeneration": 1,
+                        "reason": "ContainersNotReady",
+                        "status": "False",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-17T09:49:12Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://73caee445d21db11da6bb0b6f77b5bd275150906b2c766b6940c929a1cac18e2",
+                        "image": "ems-backend:hardened",
+                        "imageID": "docker-pullable://ems-backend@sha256:3b20eb02a56fa53eed4b9d68c916af43c8a74ccb535668417639b8ce866b9524",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://73caee445d21db11da6bb0b6f77b5bd275150906b2c766b6940c929a1cac18e2",
+                                "exitCode": 128,
+                                "finishedAt": "2026-12-17T09:49:47Z",
+                                "message": "failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting \"/var/lib/kubelet/pods/abdf9739-6386-4bb1-bfef-48a09296815c/volumes/kubernetes.io~projected/kube-api-access-dtz7b\" to rootfs at \"/var/run/secrets/kubernetes.io/serviceaccount\": create mountpoint for /var/run/secrets/kubernetes.io/serviceaccount mount: make mountpoint \"/var/run/secrets/kubernetes.io/serviceaccount\": mkdirat /var/lib/docker/rootfs/overlayfs/73caee445d21db11da6bb0b6f77b5bd275150906b2c766b6940c929a1cac18e2/run/secrets/kubernetes.io: read-only file system",
+                                "reason": "ContainerCannotRun",
+                                "startedAt": "2026-12-17T09:49:47Z"
+                            }
+                        },
+                        "name": "backend",
+                        "ready": false,
+                        "resources": {},
+                        "restartCount": 3,
+                        "started": false,
+                        "state": {
+                            "waiting": {
+                                "message": "back-off 40s restarting failed container=backend pod=ems-backend-6bd9fb8449-j9z7m_ems-lab(abdf9739-6386-4bb1-bfef-48a09296815c)",
+                                "reason": "CrashLoopBackOff"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/run/secrets",
+                                "name": "secrets",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-dtz7b",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.1.0.11",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.11"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "resources": {},
+                "startTime": "2026-12-17T09:49:12Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restrict-backend
+  namespace: ems-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: ems-backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: ems-frontend
+      ports:
+        - protocol: TCP
+          port: 5000
