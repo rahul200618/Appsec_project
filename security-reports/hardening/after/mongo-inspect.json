@@ -1,0 +1,332 @@
+﻿[
+    {
+        "Id": "8e58acf48d3158c5febb4c48171262b4c2fc11c78420b20ba5ea9b27c3c0be2f",
+        "Created": "2026-12-17T06:54:52.015072053Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "mongod"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1590,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-17T06:54:56.42314683Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-17T06:55:12.509063126Z",
+                        "End": "2026-12-17T06:55:13.334906041Z",
+                        "ExitCode": 0,
+                        "Output": "1\n"
+                    },
+                    {
+                        "Start": "2026-12-17T06:55:23.335913963Z",
+                        "End": "2026-12-17T06:55:24.317926505Z",
+                        "ExitCode": 0,
+                        "Output": "1\n"
+                    },
+                    {
+                        "Start": "2026-12-17T06:55:34.319005159Z",
+                        "End": "2026-12-17T06:55:35.42129363Z",
+                        "ExitCode": 0,
+                        "Output": "1\n"
+                    },
+                    {
+                        "Start": "2026-12-17T06:55:45.422839066Z",
+                        "End": "2026-12-17T06:55:46.332968074Z",
+                        "ExitCode": 0,
+                        "Output": "1\n"
+                    },
+                    {
+                        "Start": "2026-12-17T06:55:56.334453978Z",
+                        "End": "2026-12-17T06:55:57.135016215Z",
+                        "ExitCode": 0,
+                        "Output": "1\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1",
+        "ResolvConfPath": "/var/lib/docker/containers/8e58acf48d3158c5febb4c48171262b4c2fc11c78420b20ba5ea9b27c3c0be2f/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/8e58acf48d3158c5febb4c48171262b4c2fc11c78420b20ba5ea9b27c3c0be2f/hostname",
+        "HostsPath": "/var/lib/docker/containers/8e58acf48d3158c5febb4c48171262b4c2fc11c78420b20ba5ea9b27c3c0be2f/hosts",
+        "LogPath": "",
+        "Name": "/khata-mongo",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "appsec_project_mongo-data:/data/db:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "appsec_project_database-net",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 805306368,
+            "NanoCpus": 750000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 1610612736,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project\\secrets\\mongo_password.txt",
+                    "Target": "/run/secrets/mongo_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "d56974860f8ea38e9349270dadf8d2f0a20500d8898f3e4ff81e927cf14c2e88",
+                "Source": "/var/lib/docker/volumes/d56974860f8ea38e9349270dadf8d2f0a20500d8898f3e4ff81e927cf14c2e88/_data",
+                "Destination": "/data/configdb",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "appsec_project_mongo-data",
+                "Source": "/var/lib/docker/volumes/appsec_project_mongo-data/_data",
+                "Destination": "/data/db",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project\\secrets\\mongo_password.txt",
+                "Destination": "/run/secrets/mongo_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "8e58acf48d31",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "27017/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "MONGO_INITDB_ROOT_PASSWORD_FILE=/run/secrets/mongo_password",
+                "MONGO_INITDB_ROOT_USERNAME=emsadmin",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.19",
+                "JSYAML_VERSION=3.13.1",
+                "JSYAML_CHECKSUM=662e32319bdd378e91f67578e56a34954b0a2e33aca11d70ab9f4826af24b941",
+                "MONGO_PACKAGE=mongodb-org",
+                "MONGO_REPO=repo.mongodb.org",
+                "MONGO_MAJOR=7.0",
+                "MONGO_VERSION=7.0.48",
+                "HOME=/data/db"
+            ],
+            "Cmd": [
+                "mongod"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "mongosh",
+                    "--quiet",
+                    "--eval",
+                    "db.adminCommand('ping').ok"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 5
+            },
+            "Image": "mongo:7",
+            "Volumes": {
+                "/data/configdb": {},
+                "/data/db": {}
+            },
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "bf8d2d79c7a4158c9d15d37b0d2952e029b53df5e2d634100148ee002b0a1d34",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:b0a2eaadfed52aa4dab7b84d324f8d7ca3c6989793695aa9e05c81fe282642b0",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "appsec_project",
+                "com.docker.compose.project.config_files": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project\\docker-compose.yml",
+                "com.docker.compose.project.working_dir": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project",
+                "com.docker.compose.service": "mongo",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.version": "22.04"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "e98e059c4bc1bb5dd8caa999cb52360a24b5786285a140bc5165cd0a2d7b6dce",
+            "SandboxKey": "/var/run/docker/netns/e98e059c4bc1",
+            "Ports": {
+                "27017/tcp": null
+            },
+            "Networks": {
+                "appsec_project_database-net": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "khata-mongo",
+                        "mongo"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "961b4358f22a8a2da605ca8c3a941660f3ec637091d56f2ed0cf98891f275a37",
+                    "EndpointID": "a9e511b07e6ebe9aaf65fc3bf2cf00625666ad01766c56b04f9d13ae8c2c190f",
+                    "Gateway": "",
+                    "IPAddress": "172.23.0.2",
+                    "MacAddress": "a2:f3:38:57:17:f3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "khata-mongo",
+                        "mongo",
+                        "8e58acf48d31"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:b0a2eaadfed52aa4dab7b84d324f8d7ca3c6989793695aa9e05c81fe282642b0",
+            "size": 2476,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:b682e31336cc8e0a73ed91ab32b7a95e32591c5ff09994490a20accf9b3600f9",
+                "org.opencontainers.image.base.name": "ubuntu:jammy",
+                "org.opencontainers.image.created": "2026-11-20T03:24:21Z",
+                "org.opencontainers.image.revision": "3ed08597c50f88b706fcef777fcbfcaeab06bde1",
+                "org.opencontainers.image.source": "https://github.com/docker-library/mongo.git#3ed08597c50f88b706fcef777fcbfcaeab06bde1:7.0",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/mongo",
+                "org.opencontainers.image.version": "7.0.48-jammy"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
+import { readSecret } from "../config/secrets.js";
 
-// The secret comes from the environment only. There is deliberately no fallback value.
-const jwtSecret = process.env.JWT_SECRET;
+// The secret comes from /run/secrets/jwt_secret (or JWT_SECRET env in non-Docker CI/dev).
+const jwtSecret = readSecret("jwt_secret", "JWT_SECRET");
 if (!jwtSecret || jwtSecret.length < 32) {
   throw new Error("JWT_SECRET is not configured (at least 32 characters required)");
 }

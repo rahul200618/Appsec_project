@@ -1,0 +1,283 @@
+﻿[
+    {
+        "Id": "cdc1b06dd8fe9d6dcd44bf9990ff37717cc5a14fdd99a4f85a14a7f73000b754",
+        "Created": "2026-12-11T10:10:19.443436604Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "server.js"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 528,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-17T06:53:46.843395032Z",
+            "FinishedAt": "2026-12-17T06:53:45.88726519Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-11T10:12:07.563785677Z",
+                        "End": "2026-12-11T10:12:07.788021546Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-11T10:12:17.788827855Z",
+                        "End": "2026-12-11T10:12:18.021121061Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-17T06:53:52.109161263Z",
+                        "End": "2026-12-17T06:53:52.371722384Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-17T06:54:02.373794701Z",
+                        "End": "2026-12-17T06:54:02.635465487Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-17T06:54:12.636968605Z",
+                        "End": "2026-12-17T06:54:12.872364451Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:591c68c14279b639df1b2f0596613755dd0f8b798bfecfe7f6b25a9a5e532dda",
+        "ResolvConfPath": "/var/lib/docker/containers/cdc1b06dd8fe9d6dcd44bf9990ff37717cc5a14fdd99a4f85a14a7f73000b754/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/cdc1b06dd8fe9d6dcd44bf9990ff37717cc5a14fdd99a4f85a14a7f73000b754/hostname",
+        "HostsPath": "/var/lib/docker/containers/cdc1b06dd8fe9d6dcd44bf9990ff37717cc5a14fdd99a4f85a14a7f73000b754/hosts",
+        "LogPath": "",
+        "Name": "/khata-backend",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "appsec_project_default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 1073741824,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "cdc1b06dd8fe",
+            "Domainname": "",
+            "User": "node",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FRONTEND_ORIGIN=http://localhost:8080",
+                "HOST=0.0.0.0",
+                "JWT_SECRET=[REDACTED_BEFORE_BASELINE]",
+                "MONGO_URI=[REDACTED_BEFORE_BASELINE]",
+                "PORT=5000",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.24.0",
+                "YARN_VERSION=1.22.22",
+                "NODE_ENV=production"
+            ],
+            "Cmd": [
+                "node",
+                "server.js"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "node",
+                    "-e",
+                    "fetch('http://127.0.0.1:5000/api/health').then(r=\u003eprocess.exit(r.ok?0:1)).catch(()=\u003eprocess.exit(1))"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 5
+            },
+            "Image": "ems-backend:v1",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "8482a1eea9a5a98b6eaf929155ccbb8b6ad1e46d782cb46ea8e1eafc2e3d1b42",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:48dc9d5f6cffbb42c8e2df708c146f3ee418534df89474c816f7bb41f5461f42",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "appsec_project",
+                "com.docker.compose.project.config_files": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project\\docker-compose.yml",
+                "com.docker.compose.project.working_dir": "C:\\Users\\asus\\OneDrive\\Documents\\Vs code\\Blockchain and cybersecurity\\Security Foundations, AppSec and DevSecOps\\Appsec_project",
+                "com.docker.compose.service": "backend",
+                "com.docker.compose.version": "5.8.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "7611dc182caf244a424f55fe93432ab450537bb08ec8222a76aca57ba4483afb",
+            "SandboxKey": "/var/run/docker/netns/7611dc182caf",
+            "Ports": {
+                "5000/tcp": null
+            },
+            "Networks": {
+                "appsec_project_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "khata-backend",
+                        "backend"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "93eb919fba34ea0dccc1cdbeaa82af2b0ed2a0f94a248d5cd2474d09adef3a03",
+                    "EndpointID": "1b2269f0997cf31daefdd9ebbbd99ec9779cb5b8eb64c21bf0de68b9e4ec35de",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.2",
+                    "MacAddress": "ae:89:45:ee:e8:df",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "khata-backend",
+                        "backend",
+                        "cdc1b06dd8fe"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:48dc9d5f6cffbb42c8e2df708c146f3ee418534df89474c816f7bb41f5461f42",
+            "size": 1814,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+

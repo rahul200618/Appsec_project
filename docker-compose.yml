@@ -1,35 +1,4 @@
 services:
-  backend:
-    build:
-      context: ./version2/backend
-      dockerfile: Dockerfile
-    image: ems-backend:v1
-    container_name: khata-backend
-    env_file:
-      - ./version2/backend/.env
-    environment:
-      PORT: "5000"
-      HOST: "0.0.0.0"
-      FRONTEND_ORIGIN: "http://localhost:8080"
-    expose:
-      - "5000"
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
-    mem_limit: 512m
-    cpus: 1.0
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
-    restart: unless-stopped
-
   frontend:
     build:
       context: ./version2/frontend
@@ -39,17 +8,100 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     read_only: true
-    tmpfs:
-      - /var/cache/nginx:uid=101,gid=101
-      - /var/run:uid=101,gid=101
-      - /tmp:uid=101,gid=101
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    mem_limit: 256m
-    cpus: 0.5
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,size=16m,uid=101,gid=101
+      - /var/run:rw,noexec,nosuid,size=4m,uid=101,gid=101
+      - /tmp:rw,noexec,nosuid,size=64m,uid=101,gid=101
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 100
+    networks:
+      - frontend-net
     depends_on:
       backend:
         condition: service_healthy
     restart: unless-stopped
+
+  backend:
+    build:
+      context: ./version2/backend
+      dockerfile: Dockerfile
+    image: ems-backend:v1
+    container_name: khata-backend
+    environment:
+      PORT: "5000"
+      HOST: "0.0.0.0"
+      FRONTEND_ORIGIN: "http://localhost:8080"
+    expose:
+      - "5000"
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    secrets:
+      - jwt_secret
+      - mongo_uri
+    networks:
+      - frontend-net
+      - database-net
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: khata-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: emsadmin
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_password
+    secrets:
+      - mongo_password
+    volumes:
+      - mongo-data:/data/db
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    cpus: 0.75
+    networks:
+      - database-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  frontend-net:
+  database-net:
+    internal: true
+
+volumes:
+  mongo-data:
+
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+  mongo_uri:
+    file: ./secrets/mongo_uri.txt
+  mongo_password:
+    file: ./secrets/mongo_password.txt

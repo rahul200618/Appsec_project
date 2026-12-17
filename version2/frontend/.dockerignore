@@ -4,4 +4,7 @@ dist
 .gitignore
 .env
 .env.*
+secrets/
+security-reports/
+coverage
 npm-debug.log

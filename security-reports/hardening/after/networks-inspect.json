@@ -1,0 +1,126 @@
+﻿[
+    {
+        "Name": "appsec_project_frontend-net",
+        "Id": "48002110dbb09dfb1aa673ad5caa823c59062e152d2b8dd8963a47953b0d6bac",
+        "Created": "2026-12-17T06:54:51.837594938Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.22.0.0/16",
+                    "Gateway": "172.22.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "53c624c1341e959d9bf25a191e3864e788c3cf3a226747be1ef0e4a2262afd74",
+            "com.docker.compose.network": "frontend-net",
+            "com.docker.compose.project": "appsec_project",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "763d23b9752961213eaa9afe42ea534c1613b4443436801d7f8251e709da79e8": {
+                "Name": "khata-backend",
+                "EndpointID": "1f0b2a07699e141ad04afc9bd4350ed05f1a18f178090d444ecb3bf87bc7e12d",
+                "MacAddress": "8a:ab:b8:ae:11:55",
+                "IPv4Address": "172.22.0.2/16",
+                "IPv6Address": ""
+            },
+            "bc866e0320c257cd9c6a369229c85c3415c7ca540443129921d3dc89e7e67efa": {
+                "Name": "khata-frontend",
+                "EndpointID": "2b864478a3351bbf6d3b07a92d2a5010f467479abe9d53228e2b8332c1867259",
+                "MacAddress": "8e:6c:48:b7:13:c6",
+                "IPv4Address": "172.22.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.22.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "appsec_project_database-net",
+        "Id": "961b4358f22a8a2da605ca8c3a941660f3ec637091d56f2ed0cf98891f275a37",
+        "Created": "2026-12-17T06:54:51.83779445Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.23.0.0/16",
+                    "Gateway": "172.23.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "89036b3d2adc8be71611e27b5607614446e8c1a92d472734c25ef9159fd610ce",
+            "com.docker.compose.network": "database-net",
+            "com.docker.compose.project": "appsec_project",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "763d23b9752961213eaa9afe42ea534c1613b4443436801d7f8251e709da79e8": {
+                "Name": "khata-backend",
+                "EndpointID": "37b48d8eb513f7f1dd2a4ffb2c3cf7c9c637cca7abb9b3f3f65fe905079f0053",
+                "MacAddress": "8e:2b:cf:94:f8:c7",
+                "IPv4Address": "172.23.0.3/16",
+                "IPv6Address": ""
+            },
+            "8e58acf48d3158c5febb4c48171262b4c2fc11c78420b20ba5ea9b27c3c0be2f": {
+                "Name": "khata-mongo",
+                "EndpointID": "a9e511b07e6ebe9aaf65fc3bf2cf00625666ad01766c56b04f9d13ae8c2c190f",
+                "MacAddress": "a2:f3:38:57:17:f3",
+                "IPv4Address": "172.23.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.23.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
