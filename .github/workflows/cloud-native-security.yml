@@ -9,7 +9,7 @@ jobs:
   preparation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
           docker --version
           docker compose version
@@ -18,8 +18,8 @@ jobs:
   sast:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: |
@@ -27,7 +27,7 @@ jobs:
           mkdir -p reports
           semgrep scan --config auto --config semgrep-rules/ --json --output reports/semgrep.json --error version2/backend version2/frontend/src
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: semgrep-report
           path: reports/
@@ -35,7 +35,7 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [sast, secrets]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
           docker build --no-cache -t ems-backend:${{ github.sha }} ./version2/backend
           docker build --no-cache -t ems-frontend:${{ github.sha }} ./version2/frontend
@@ -61,7 +61,7 @@ jobs:
           done
           exit "$status"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: trivy-image-reports
           path: reports/*-trivy.json
@@ -74,14 +74,14 @@ jobs:
               aquasec/trivy:latest image --format cyclonedx --output /reports/$service-sbom.json ems-$service:${{ github.sha }}
           done
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: software-bill-of-materials
           path: reports/*-sbom.json
       - run: |
           mkdir -p images
           docker save ems-backend:${{ github.sha }} ems-frontend:${{ github.sha }} | gzip > images/ems-images.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: assessed-docker-images
           path: images/ems-images.tar.gz
@@ -90,8 +90,8 @@ jobs:
   terraform-security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: |
@@ -99,7 +99,7 @@ jobs:
           mkdir -p reports
           checkov -d infrastructure/terraform --framework terraform -o json > reports/checkov.json
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: checkov-terraform-report
           path: reports/
@@ -107,12 +107,12 @@ jobs:
   kubernetes-security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
           mkdir -p reports
           docker run --rm -v "$PWD/k8s:/workspace:ro" aquasec/trivy:latest config --severity HIGH,CRITICAL --format json --exit-code 1 /workspace > reports/k8s.json
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kubernetes-security-report
           path: reports/
@@ -120,7 +120,7 @@ jobs:
   dast:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
           mkdir -p secrets
           openssl rand -hex 32 | tr -d '\n' > secrets/jwt_secret.txt
@@ -140,7 +140,7 @@ jobs:
           chmod 777 reports
           docker run --rm --network host -v "$PWD/reports:/zap/wrk:rw" -v "$PWD/zap-rules/baseline.conf:/zap/wrk/zap-baseline.conf:ro" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8080 -c zap-baseline.conf -r zap.html -J zap.json -I
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: zap-dast-report
           path: reports/
@@ -159,18 +159,18 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: security-gate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: assessed-docker-images
           path: images
       - run: |
           gunzip -c images/ems-images.tar.gz | docker load
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -187,11 +187,11 @@ jobs:
     if: always()
     needs: [sast, secrets, docker-build, terraform-security, kubernetes-security, dast, security-gate]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: consolidated-reports
           pattern: '*report*'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         continue-on-error: true
         with:
           name: software-bill-of-materials
@@ -203,7 +203,7 @@ jobs:
           echo "$JOB_RESULTS" | jq 'map_values(.result)' > consolidated-reports/job-status.json
           cat consolidated-reports/job-status.json >> "$GITHUB_STEP_SUMMARY"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: final-security-evidence
           path: consolidated-reports/
