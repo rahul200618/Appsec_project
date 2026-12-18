@@ -176,10 +176,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY,,}"
           for service in backend frontend; do
-            docker tag ems-$service:${{ github.sha }} ghcr.io/$OWNER/ems-$service:${{ github.sha }}
-            docker push ghcr.io/$OWNER/ems-$service:${{ github.sha }}
+            docker tag ems-$service:${{ github.sha }} ghcr.io/$REPO/ems-$service:${{ github.sha }}
+            docker push ghcr.io/$REPO/ems-$service:${{ github.sha }}
           done
 
   aggregate-reports:
