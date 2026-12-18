@@ -138,6 +138,11 @@ jobs:
       - run: |
           mkdir -p reports
           chmod 777 reports
+          for attempt in 1 2 3; do
+            if docker pull ghcr.io/zaproxy/zaproxy:stable; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 5
+          done
           docker run --rm --network host -v "$PWD/reports:/zap/wrk:rw" -v "$PWD/zap-rules/baseline.conf:/zap/wrk/zap-baseline.conf:ro" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8080 -c zap-baseline.conf -r zap.html -J zap.json -I
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
