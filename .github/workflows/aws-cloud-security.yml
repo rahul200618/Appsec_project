@@ -1,0 +1,31 @@
+name: AWS Cloud Security Assessment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  prowler:
+    runs-on: ubuntu-latest
+    environment: cloud-security
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-2
+      - run: aws sts get-caller-identity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install prowler
+      - run: |
+          mkdir -p reports/prowler
+          prowler aws --region ap-south-2 --output-directory reports/prowler
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prowler-cloud-report
+          path: reports/prowler/
