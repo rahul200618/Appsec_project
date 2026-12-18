@@ -48,8 +48,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
-          docker build --no-cache -t ems-backend:${{ github.sha }} ./version2/backend
-          docker build --no-cache -t ems-frontend:${{ github.sha }} ./version2/frontend
+          docker build --no-cache --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" -t ems-backend:${{ github.sha }} ./version2/backend
+          docker build --no-cache --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" -t ems-frontend:${{ github.sha }} ./version2/frontend
       - run: |
           mkdir -p reports
           status=0
@@ -181,10 +181,15 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          REPO="${GITHUB_REPOSITORY,,}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
           for service in backend frontend; do
-            docker tag ems-$service:${{ github.sha }} ghcr.io/$REPO/ems-$service:${{ github.sha }}
-            docker push ghcr.io/$REPO/ems-$service:${{ github.sha }}
+            IMAGE="ghcr.io/$OWNER/khata-ems-$service:${{ github.sha }}"
+            docker tag ems-$service:${{ github.sha }} "$IMAGE"
+            for attempt in 1 2 3; do
+              if docker push "$IMAGE"; then break; fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 5
+            done
           done
 
   aggregate-reports:
