@@ -50,12 +50,14 @@ jobs:
       - run: |
           docker build --no-cache -t ems-backend:${{ github.sha }} ./version2/backend
           docker build --no-cache -t ems-frontend:${{ github.sha }} ./version2/frontend
-      - uses: aquasecurity/setup-trivy@v0.2.3
       - run: |
           mkdir -p reports
           status=0
           for service in backend frontend; do
-            trivy image --severity HIGH,CRITICAL --format json --output reports/$service-trivy.json --exit-code 1 ems-$service:${{ github.sha }} || status=1
+            docker run --rm \
+              -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$PWD/reports:/reports" \
+              aquasec/trivy:latest image --severity HIGH,CRITICAL --format json --output /reports/$service-trivy.json --exit-code 1 ems-$service:${{ github.sha }} || status=1
           done
           exit "$status"
       - if: always()
@@ -66,7 +68,10 @@ jobs:
       - run: |
           mkdir -p reports
           for service in backend frontend; do
-            trivy image --format cyclonedx --output reports/$service-sbom.json ems-$service:${{ github.sha }}
+            docker run --rm \
+              -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$PWD/reports:/reports" \
+              aquasec/trivy:latest image --format cyclonedx --output /reports/$service-sbom.json ems-$service:${{ github.sha }}
           done
       - if: always()
         uses: actions/upload-artifact@v4
